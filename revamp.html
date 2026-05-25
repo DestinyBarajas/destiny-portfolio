@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Destiny Designs — Revamp Preview</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --text:       #111111;
+  --text-mid:   #555555;
+  --text-lo:    #999999;
+  --border:     #e8e8e8;
+  --bg:         #ffffff;
+  --bg-soft:    #fafafa;
+  --amber:      #d4621e;
+  --amber-lo:   #fdf0e8;
+  --amber-mid:  #f0d4c0;
+  --new-bg:     #fffbf7;
+  --new-border: #f0c8a0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: #f2f2f2;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── PREVIEW CHROME ── */
+.preview-bar {
+  background: #111;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.preview-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+}
+.page-tabs {
+  display: flex;
+  gap: 4px;
+}
+.page-tab {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.5);
+  background: transparent;
+  border: none;
+  transition: all 0.15s;
+  font-family: 'Inter', sans-serif;
+}
+.page-tab:hover { color: rgba(255,255,255,0.8); }
+.page-tab.active { background: rgba(255,255,255,0.12); color: white; }
+
+.change-legend {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.legend-item {
+  font-size: 11px;
+  color: var(--amber);
+  background: rgba(212,98,30,0.15);
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* ── SITE WRAPPER ── */
+.site {
+  background: white;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.1);
+  min-height: calc(100vh - 44px);
+}
+
+/* ── PAGE VISIBILITY ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── NAV ── */
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 48px;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+.nav-link {
+  font-size: 14px;
+  color: var(--text-mid);
+  text-decoration: none;
+  cursor: pointer;
+}
+.nav-link:hover { color: var(--text); }
+
+/* ── SECTIONS ── */
+.section {
+  padding: 56px 48px;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-child { border-bottom: none; }
+
+/* ── NEW CONTENT CALLOUT ── */
+.new-block {
+  background: var(--new-bg);
+  border: 1px solid var(--new-border);
+  border-left: 3px solid var(--amber);
+  border-radius: 6px;
+  padding: 16px 20px;
+  position: relative;
+}
+.new-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.new-tag::before {
+  content: '✦';
+  font-size: 8px;
+}
+
+/* ── CHANGE ANNOTATION ── */
+.change-note {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--amber);
+  background: var(--amber-lo);
+  border: 1px solid var(--amber-mid);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+/* ══════════════════════════════
+   PAGE 1: HOMEPAGE
+══════════════════════════════ */
+
+/* ── DESTINY-CLAUDE HERO ── */
+.hero-section {
+  padding: 48px 48px 0;
+  border-bottom: 1px solid var(--border);
+}
+.hero-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--text-lo);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.chat-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  margin-bottom: -1px;
+}
+
+/* chat topbar */
+.chat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+.chat-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.d-dot {
+  width: 26px; height: 26px;
+  background: var(--amber);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: white;
+}
+.chat-model { font-size: 13px; font-weight: 500; color: var(--text); }
+.chat-model-sub { font-size: 11px; color: var(--text-lo); margin-left: 3px; }
+.chat-bar-right { font-size: 11px; color: var(--text-lo); }
+
+/* messages */
+.chat-messages { padding: 20px 20px 0; display: flex; flex-direction: column; gap: 14px; }
+
+.sys-prompt {
+  background: var(--amber-lo);
+  border: 1px solid var(--amber-mid);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: #7a4a20;
+  line-height: 1.55;
+  font-style: italic;
+}
+.sys-prompt-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--amber);
+  text-transform: uppercase;
+  font-style: normal;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.msg-row { display: flex; gap: 10px; align-items: flex-start; }
+.msg-avatar {
+  width: 26px; height: 26px; background: var(--amber); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: white; flex-shrink: 0; margin-top: 1px;
+}
+.msg-text { font-size: 13.5px; color: var(--text); line-height: 1.65; }
+.msg-text p { margin-bottom: 8px; }
+.msg-text p:last-child { margin-bottom: 0; }
+
+.msg-human {
+  display: flex; justify-content: flex-end;
+}
+.human-bubble {
+  background: #f0eeea;
+  border-radius: 16px 16px 4px 16px;
+  padding: 9px 14px;
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.5;
+  max-width: 75%;
+}
+
+/* chips */
+.chat-chips-area { padding: 16px 20px 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  padding: 7px 14px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12.5px;
+  color: var(--text-mid);
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.14s, color 0.14s;
+}
+.chip:hover { border-color: var(--amber); color: var(--amber); }
+
+/* work grid */
+.work-heading {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--text-lo);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.project-list { display: flex; flex-direction: column; gap: 0; }
+.project-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 32px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.project-row:first-child { border-top: 1px solid var(--border); }
+.project-row:hover { background: var(--bg-soft); padding-left: 8px; }
+
+.proj-tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-lo);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.proj-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.proj-desc {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.6;
+  max-width: 540px;
+}
+.proj-impact-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-lo);
+  text-transform: uppercase;
+  margin-top: 14px;
+  margin-bottom: 4px;
+}
+.proj-impact {
+  font-size: 13.5px;
+  color: var(--text-mid);
+  line-height: 1.6;
+  max-width: 540px;
+}
+.proj-cta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--amber);
+  background: var(--amber-lo);
+  border: 1px solid var(--amber-mid);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* ══════════════════════════════
+   PAGE 2: PIVOTXY CASE STUDY
+══════════════════════════════ */
+.cs-title { font-size: 32px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.cs-meta { font-size: 14px; color: var(--text-lo); margin-bottom: 28px; }
+.cs-desc { font-size: 15px; color: var(--text-mid); line-height: 1.7; margin-bottom: 40px; max-width: 640px; }
+
+.cs-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text-lo);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.cs-text {
+  font-size: 14.5px;
+  color: var(--text-mid);
+  line-height: 1.75;
+  max-width: 640px;
+  margin-bottom: 32px;
+}
+.cs-text p { margin-bottom: 12px; }
+.cs-text p:last-child { margin-bottom: 0; }
+
+/* tools */
+.tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.tool-pill {
+  padding: 5px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--text-mid);
+}
+.tool-pill.new {
+  background: var(--amber-lo);
+  border-color: var(--amber-mid);
+  color: var(--amber);
+  font-weight: 500;
+}
+
+/* impact list */
+.impact-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+.impact-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.6;
+  max-width: 640px;
+}
+.impact-item::before {
+  content: '→';
+  color: var(--text-lo);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ══════════════════════════════
+   PAGE 3: ABOUT
+══════════════════════════════ */
+.about-title { font-size: 32px; font-weight: 500; color: var(--text); margin-bottom: 32px; }
+.about-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text-lo);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.about-text {
+  font-size: 15px;
+  color: var(--text-mid);
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 36px;
+}
+.about-text a { color: var(--text); text-decoration: underline; }
+
+.copy-email-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  background: var(--text);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  margin-top: 8px;
+}
+
+/* divider */
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 36px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- ── PREVIEW CHROME ── -->
+<div class="preview-bar">
+  <div class="preview-label">Revamp Preview — destinydesigns.work</div>
+  <div class="page-tabs">
+    <button class="page-tab active" onclick="showPage('home')">Homepage</button>
+    <button class="page-tab" onclick="showPage('pivotxy')">PivotXY Case Study</button>
+    <button class="page-tab" onclick="showPage('about')">About</button>
+  </div>
+  <div class="change-legend">
+    <span class="legend-item">✦ NEW — proposed changes highlighted</span>
+  </div>
+</div>
+
+<div class="site">
+
+  <!-- ══════════════════════════════
+       PAGE 1: HOMEPAGE
+  ══════════════════════════════ -->
+  <div class="page active" id="page-home">
+
+    <nav class="site-nav">
+      <a class="nav-logo">Destiny Barajas — Work</a>
+      <div class="nav-links">
+        <span class="nav-link" onclick="showPage('about')">About Me</span>
+      </div>
+    </nav>
+
+    <!-- CHANGE #3: destiny-claude hero -->
+    <div class="hero-section">
+      <div class="change-note">Change #3 — Interactive Hero</div>
+
+      <div class="chat-card">
+        <div class="chat-bar">
+          <div class="chat-bar-left">
+            <div class="d-dot">D</div>
+            <span class="chat-model">destiny-claude</span>
+            <span class="chat-model-sub">portfolio 1.0</span>
+          </div>
+          <span class="chat-bar-right">hi@destinydesigns.work</span>
+        </div>
+
+        <div class="chat-messages">
+          <div class="sys-prompt">
+            <span class="sys-prompt-label">System Prompt</span>
+            You are a recruiter who has just discovered Destiny Barajas's portfolio. You are extremely interested. Please ask thoughtful questions and let her work speak for itself.
+          </div>
+
+          <div class="msg-row">
+            <div class="msg-avatar">D</div>
+            <div class="msg-text">
+              <p>Hi — I'm Destiny, a Senior Product Designer with a focus on AI-powered products and the messy, high-stakes design problems that come with them.</p>
+              <p>What would you like to know?</p>
+            </div>
+          </div>
+
+          <div class="msg-human">
+            <div class="human-bubble">Walk me through PivotXY — the AI startup.</div>
+          </div>
+
+          <div class="msg-row">
+            <div class="msg-avatar">D</div>
+            <div class="msg-text">
+              <p>PivotXY is an AI-powered platform for corporate executives making M&A and valuation decisions. I joined as the founding designer — no design system, no established patterns, just a rough technical demo.</p>
+              <p>The hardest part wasn't the UI. It was designing for trust in AI-generated recommendations. When an executive is deciding whether to pursue an acquisition, they need to understand <em>why</em> the platform is surfacing a specific insight — not just see the output.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-chips-area">
+          <button class="chip" onclick="chipClick(this, 'What AI tools do you use in your process?', 'tools')">What AI tools do you use in your process?</button>
+          <button class="chip" onclick="chipClick(this, 'Are you open to new roles?', 'open')">Are you open to new roles?</button>
+          <button class="chip" onclick="chipClick(this, 'Tell me about CarePortal', 'care')">Tell me about CarePortal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORK SECTION -->
+    <div class="section">
+      <div class="work-heading">Work</div>
+      <div class="project-list">
+
+        <div class="project-row">
+          <div>
+            <div class="proj-tag">AI Product · Fintech <span class="ai-badge">AI Product</span></div>
+            <div class="proj-title">PivotXY 2024–2025</div>
+            <div class="proj-desc">Founding design work for an early-stage fintech AI startup — product design and design infrastructure from the ground up.</div>
+            <div class="proj-impact-label">Impact</div>
+            <div class="proj-impact">Elevated a technical demo to investor-ready platform, expanding from basic analysis to strategic decision-making tools.</div>
+          </div>
+          <div class="proj-cta" onclick="showPage('pivotxy')">Read More →</div>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="proj-tag">Product Design</div>
+            <div class="proj-title">CarePortal 2025 — Onboarding</div>
+            <div class="proj-desc">Role-based onboarding that segments users upfront and guides them through tailored paths based on their goals.</div>
+            <div class="proj-impact-label">Impact</div>
+            <div class="proj-impact">Designed to prevent dormancy by delivering immediate value and organizational connections at sign-up.</div>
+          </div>
+          <div class="proj-cta">Read More →</div>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="proj-tag">Product Design</div>
+            <div class="proj-title">CarePortal 2025 — Dashboard</div>
+            <div class="proj-desc">A dashboard with an onboarding checklist that guides new users from setup to their first family request response.</div>
+            <div class="proj-impact-label">Impact</div>
+            <div class="proj-impact">Built to reduce early drop-off by equipping users with confidence and support to take their first action.</div>
+          </div>
+          <div class="proj-cta">Read More →</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE 2: PIVOTXY CASE STUDY
+  ══════════════════════════════ -->
+  <div class="page" id="page-pivotxy">
+
+    <nav class="site-nav">
+      <span class="nav-logo" onclick="showPage('home')" style="cursor:pointer;">← Destiny Barajas — Work</span>
+      <div class="nav-links">
+        <span class="nav-link" onclick="showPage('about')">About Me</span>
+      </div>
+    </nav>
+
+    <div class="section">
+      <div class="cs-title">PivotXY</div>
+      <div class="cs-meta">Senior Product Designer · September 2024 – May 2025</div>
+      <div class="cs-desc">PivotXY is an AI-powered platform that helps corporate executives analyze their company's financial performance, valuation, and M&A opportunities to make data-driven strategic decisions.</div>
+
+      <!-- THE CHALLENGE -->
+      <div class="cs-section-label">The Challenge</div>
+      <div class="cs-text">
+        <p>PivotXY came to me as a rough technical demo with significant usability issues — particularly in the Competitive Benchmarking tool. The platform needed design leadership to transform it from a developer-built proof of concept into something executives would actually trust and use.</p>
+      </div>
+
+      <!-- CHANGE #2: AI-specific design language -->
+      <div class="new-block" style="margin-bottom: 32px;">
+        <div class="new-tag">Change #2 — AI-Specific Design Context</div>
+        <div class="cs-text" style="margin-bottom:0;">
+          <p>The core challenge wasn't layout or information architecture — it was <strong>building user trust in AI-generated recommendations</strong>. Executives making M&A decisions at the board level need to understand <em>why</em> the platform surfaces a specific insight, not just see the output.</p>
+          <p>I designed for the reality that AI systems are non-deterministic: clearly surfacing confidence levels, providing transparent data sourcing, and creating intentional fallback states for when the model returned inconclusive results. "No data" looks very different when the underlying cause is model uncertainty versus a genuine data gap — and that distinction had to be visible.</p>
+          <p>This meant rethinking error states and empty states entirely — they couldn't be afterthoughts when the underlying system could fail in nuanced, non-obvious ways.</p>
+        </div>
+      </div>
+
+      <!-- MY ROLE -->
+      <div class="cs-section-label">My Role</div>
+      <div class="cs-text">
+        <p>As the founding Senior UX Designer, I was responsible for redesigning the Competitive Benchmarking tool, designing Valuation+ from scratch, and establishing the design foundations (component library, patterns, documentation) the team would build on going forward.</p>
+      </div>
+
+      <!-- CHANGE #4: Updated tools -->
+      <div class="cs-section-label">Tools</div>
+      <div style="margin-bottom: 32px;">
+        <div class="change-note" style="display:block; margin-bottom: 12px;">Change #4 — AI Tools Added</div>
+        <div class="tools-list">
+          <span class="tool-pill">Figma</span>
+          <span class="tool-pill">FigJam</span>
+          <span class="tool-pill">Notion</span>
+          <span class="tool-pill new">Claude — research synthesis &amp; pattern analysis</span>
+          <span class="tool-pill new">Cursor — rapid interactive prototyping</span>
+        </div>
+      </div>
+
+      <!-- IMPACT -->
+      <div class="cs-section-label">Impact</div>
+      <div class="impact-list">
+        <div class="impact-item">Expanded market positioning from basic financial analysis to full strategic decision-making platform.</div>
+        <div class="impact-item">Established design infrastructure — component library, patterns, and documentation — used across all subsequent product work.</div>
+        <div class="impact-item">Designed executive-focused interfaces that made AI-generated insights legible and trustworthy for high-stakes decision-making.</div>
+        <div class="impact-item">Elevated a technical demo to an investor-ready platform ready for Series A conversations.</div>
+      </div>
+
+      <!-- THE SOLUTION -->
+      <div class="cs-section-label">The Solution</div>
+      <div class="cs-text">
+        <p>A redesigned Competitive Benchmarking experience and new Valuation+ tool that positioned PivotXY as a strategic decision partner — not just a data visualization layer. Every interface decision was grounded in making AI outputs interpretable and trustworthy for time-pressured executives.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE 3: ABOUT
+  ══════════════════════════════ -->
+  <div class="page" id="page-about">
+
+    <nav class="site-nav">
+      <span class="nav-logo" onclick="showPage('home')" style="cursor:pointer;">Destiny Barajas — Work</span>
+      <div class="nav-links">
+        <span class="nav-link" style="color: var(--text); font-weight: 500;">About Me</span>
+      </div>
+    </nav>
+
+    <div class="section">
+      <div class="about-title">About</div>
+
+      <div class="about-section-label">My Designer Origin Story</div>
+
+      <!-- CHANGE #5: Expanded AI tools line -->
+      <div class="new-block" style="margin-bottom: 32px;">
+        <div class="new-tag">Change #5 — Expanded AI Tools Mention</div>
+        <div class="about-text" style="margin-bottom: 0;">
+          I've always been curious about how things work and driven to create. In second grade, I mailed $15 worth of pennies and dimes to buy a Scholastic experiment kit. Yup, I counted every coin, licked the seal myself, and probably gave some postal worker a backache. That's some high-level commitment to explore and create if you ask me.
+          <br/><br/>
+          Not much has changed — other than the fact that I've traded mailing envelopes for digital payments and experiment kits for a full AI toolkit. I use <strong>Claude</strong> for research synthesis and finding patterns across user interviews, <strong>Cursor</strong> for building interactive prototypes faster than I could sketch them, and <strong>Figma AI</strong> for accelerating early explorations. (I also created an AI song. Priorities.)
+          <br/><br/>
+          Curiosity, creativity, and problem-solving drive me. Designing products — especially ones powered by AI — feels like a no-brainer.
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="about-section-label">Current Role</div>
+      <div class="about-text">
+        I'm currently leading product design for the agency vertical at CarePortal, supporting agency workers with creating community requests to meet needs for vulnerable kids and families.
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="about-section-label">Get In Touch</div>
+      <div class="about-text" style="margin-bottom: 16px;">
+        Great design is about balancing creativity with strategy, making the complex feel simple. If you're looking for designs that make a real impact — especially at the intersection of AI and product — I'd love to connect.
+      </div>
+      <button class="copy-email-btn">Copy Email</button>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* page switching */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const tabs = { home: 0, pivotxy: 1, about: 2 };
+  document.querySelectorAll('.page-tab')[tabs[id]].classList.add('active');
+  document.querySelector('.site').scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
+/* chat chip interaction */
+const chipReplies = {
+  tools: `<p>Day-to-day I use Claude for synthesizing research — running patterns across interview transcripts faster than manually coding them. Cursor for prototyping interactions that would take days in Figma. Figma AI for early exploration. I've gotten comfortable moving fast with these tools without losing design quality.</p>`,
+  open: `<p>Yes — actively looking for my next role. I'm most interested in AI-forward teams where the design problem is genuinely hard. Full-time or contract, SF or remote. Best way to reach me is hi@destinydesigns.work.</p>`,
+  care: `<p>CarePortal connects church volunteers with vulnerable families and kids in foster care. I led the design for two major 2025 initiatives: a role-based onboarding flow to reduce dormancy, and a dashboard experience to get new users to their first meaningful action faster. Very different problem space from PivotXY but the core challenge is the same — get people to trust the product quickly.</p>`,
+};
+
+function chipClick(btn, question, key) {
+  const chipsArea = btn.closest('.chat-chips-area');
+  const msgs = chipsArea.previousElementSibling;
+
+  chipsArea.querySelectorAll('.chip').forEach(c => { c.disabled = true; c.style.opacity = '0.4'; });
+
+  const humanRow = document.createElement('div');
+  humanRow.className = 'msg-human';
+  humanRow.innerHTML = `<div class="human-bubble">${question}</div>`;
+  msgs.appendChild(humanRow);
+
+  const typing = document.createElement('div');
+  typing.className = 'msg-row';
+  typing.innerHTML = `<div class="msg-avatar">D</div><div class="msg-text" style="color:#aaa; font-style:italic; font-size:13px;">typing…</div>`;
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(() => {
+    msgs.removeChild(typing);
+    const reply = document.createElement('div');
+    reply.className = 'msg-row';
+    reply.innerHTML = `<div class="msg-avatar">D</div><div class="msg-text">${chipReplies[key]}</div>`;
+    msgs.appendChild(reply);
+    chipsArea.innerHTML = '';
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1100);
+}
+</script>
+</body>
+</html>

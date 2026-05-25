@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jamie Lee — Product Designer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Caveat:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --paper:      #ece4d0;
+  --paper-dark: #d6ccb4;
+  --paper-aged: #c8bfa8;
+  --ink:        #1e1509;
+  --ink-mid:    #3d3020;
+  --ink-light:  #7a6a52;
+  --rose:       #b8705a;
+  --sage:       #6e8f72;
+  --dusty-blue: #6a8ea8;
+  --mustard:    #b89040;
+  --tape:       rgba(210,195,140,0.72);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #2a2016;
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(60,45,20,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(40,30,10,0.5) 0%, transparent 50%);
+  font-family: 'Special Elite', cursive;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── PAPER GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+}
+
+/* ── CANVAS ── */
+.canvas {
+  position: relative;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 60px 24px 140px;
+  height: 2600px;
+}
+
+/* ── TAPE ── */
+.tape {
+  position: absolute;
+  background: var(--tape);
+  border: 1px solid rgba(160,140,80,0.3);
+  z-index: 30;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  top: 0;
+  left: 50%;
+  transform: translateX(-52%) rotate(-1deg);
+  width: 560px;
+  background: var(--paper);
+  padding: 30px 36px 26px;
+  border: 1px solid var(--paper-aged);
+  box-shadow: 6px 6px 0 var(--ink), 2px 2px 18px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-name {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 64px;
+  color: var(--ink);
+  line-height: 0.95;
+  letter-spacing: -1px;
+}
+.hero-name .accent { color: var(--rose); }
+
+.hero-rule {
+  height: 3px;
+  background: var(--ink);
+  margin: 12px 0 10px;
+}
+
+.hero-sub {
+  font-family: 'Special Elite', cursive;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--ink-mid);
+  text-transform: uppercase;
+}
+
+/* ── STICKY NOTE ── */
+.sticky {
+  position: absolute;
+  padding: 14px 16px 20px;
+  font-family: 'Caveat', cursive;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  box-shadow: 2px 3px 10px rgba(0,0,0,0.25);
+  z-index: 15;
+}
+.sticky strong { font-weight: 700; }
+
+/* ── NEWSPAPER CLIPPING ── */
+.clipping {
+  position: absolute;
+  background: #f0e9d6;
+  padding: 18px 20px 16px;
+  font-family: 'Special Elite', cursive;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+  z-index: 8;
+  border: 1px solid #c8bfa0;
+}
+.clipping::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 23px,
+    rgba(0,0,0,0.04) 23px,
+    rgba(0,0,0,0.04) 24px
+  );
+  pointer-events: none;
+}
+.clip-kicker {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--rose);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.clip-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 10px;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 8px;
+}
+.clip-body {
+  font-size: 12px;
+  color: var(--ink-mid);
+  line-height: 1.65;
+  columns: 2;
+  column-gap: 14px;
+}
+.clip-byline {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--ink-light);
+  margin-top: 10px;
+  text-transform: uppercase;
+  border-top: 1px solid var(--paper-aged);
+  padding-top: 6px;
+}
+
+/* ── PULL QUOTE ── */
+.pull-quote {
+  position: absolute;
+  z-index: 12;
+}
+.pull-quote blockquote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink);
+  line-height: 1.35;
+  border-left: 4px solid var(--rose);
+  padding-left: 16px;
+}
+.pull-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--ink-light);
+  text-transform: uppercase;
+  font-style: normal;
+  padding-left: 20px;
+}
+
+/* ── TORN STRIP ── */
+.torn {
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  z-index: 6;
+  overflow: hidden;
+}
+.torn-inner {
+  height: 38px;
+}
+.torn::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: 0; right: 0;
+  height: 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px 8px,
+    #2a2016 8px 11px
+  );
+  z-index: 1;
+}
+
+/* ── ABOUT BLOCK ── */
+.about-block {
+  position: absolute;
+  background: var(--paper);
+  padding: 22px 24px;
+  border: 1px solid var(--paper-aged);
+  box-shadow: 4px 4px 0 var(--ink), 1px 1px 12px rgba(0,0,0,0.2);
+  z-index: 11;
+  max-width: 290px;
+}
+.about-kicker {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--rose);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.about-name {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 38px;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.about-rule { height: 2px; background: var(--ink); margin-bottom: 10px; }
+.about-body {
+  font-size: 12.5px;
+  color: var(--ink-mid);
+  line-height: 1.7;
+}
+
+/* ══════════════════════════════
+   MAGAZINE PHONE MOCKUP
+══════════════════════════════ */
+.mag-spread {
+  position: absolute;
+  background: #f2ead8;
+  border: 1px solid #c8bfa0;
+  box-shadow: 4px 4px 20px rgba(0,0,0,0.25);
+  z-index: 10;
+  padding: 20px;
+  overflow: hidden;
+}
+.mag-spread::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mag-label {
+  font-size: 9px;
+  letter-spacing: 5px;
+  color: var(--rose);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.mag-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+/* phone frame */
+.phone {
+  width: 160px;
+  height: 300px;
+  background: #1a1209;
+  border-radius: 28px;
+  padding: 12px 8px;
+  position: relative;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45), inset 0 0 0 1.5px rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.phone::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 6px;
+  background: #2a2016;
+  border-radius: 4px;
+  z-index: 10;
+}
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── SCREEN 1: Banking ── */
+.screen-bank {
+  background: #1c2340;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 10px 10px;
+  gap: 6px;
+}
+.bank-header {
+  font-family: 'Special Elite', cursive;
+  font-size: 7px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 2px;
+}
+.bank-balance {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8ddc8;
+  text-align: center;
+  line-height: 1;
+}
+.bank-sub {
+  font-size: 6px;
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.bank-card {
+  background: linear-gradient(135deg, #a87060, #7a4a38);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 4px;
+}
+.bank-card-row { display: flex; justify-content: space-between; align-items: center; }
+.bank-card-num { font-size: 6px; color: rgba(255,255,255,0.55); letter-spacing: 1px; }
+.bank-card-logo { width: 16px; height: 10px; border-radius: 2px; background: rgba(255,255,255,0.15); }
+.bank-txn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.bank-txn-name { font-size: 6px; color: rgba(255,255,255,0.5); }
+.bank-txn-amt { font-size: 7px; color: #a87060; }
+.bank-txn-amt.pos { color: #7a9e7e; }
+
+/* ── SCREEN 2: Health ── */
+.screen-health {
+  background: #f5f0e4;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 8px 8px;
+  gap: 5px;
+}
+.health-date {
+  font-size: 7px;
+  color: #7a6a52;
+  letter-spacing: 2px;
+  text-align: center;
+}
+.health-greeting {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e1509;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.health-ring {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 5px solid #e0d5c0;
+  border-top-color: #6e8f72;
+  border-right-color: #6e8f72;
+  margin: 0 auto 6px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.health-ring-pct { font-size: 10px; font-weight: 700; color: #1e1509; }
+.health-habit {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  background: #ece4d0;
+  border-radius: 4px;
+}
+.habit-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.habit-name { font-size: 6.5px; color: #3d3020; }
+.habit-check { margin-left: auto; font-size: 8px; }
+
+/* ── SCREEN 3: Checkout ── */
+.screen-checkout {
+  background: #f8f5ef;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 8px 8px;
+  gap: 6px;
+}
+.co-header {
+  font-size: 7px;
+  letter-spacing: 3px;
+  color: #7a6a52;
+  text-align: center;
+}
+.co-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e1509;
+  text-align: center;
+  margin-bottom: 2px;
+}
+.co-item {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  background: #ece4d0;
+  border-radius: 4px;
+  align-items: center;
+}
+.co-item-img {
+  width: 22px; height: 22px;
+  background: #c8bfa8;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.co-item-name { font-size: 6px; color: #1e1509; line-height: 1.4; }
+.co-item-price { font-size: 7px; font-weight: 700; color: #b8705a; margin-left: auto; flex-shrink: 0; }
+.co-divider { height: 1px; background: #d6ccb4; }
+.co-total { display: flex; justify-content: space-between; }
+.co-total-label { font-size: 7px; color: #7a6a52; letter-spacing: 1px; }
+.co-total-val { font-size: 9px; font-weight: 700; color: #1e1509; }
+.co-btn {
+  background: #1e1509;
+  color: #ece4d0;
+  border-radius: 5px;
+  text-align: center;
+  padding: 6px;
+  font-size: 7px;
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+
+/* mag layout helpers */
+.mag-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+.mag-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mag-copy-body {
+  font-size: 11.5px;
+  color: var(--ink-mid);
+  line-height: 1.65;
+}
+.mag-stat {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--rose);
+  line-height: 1;
+}
+.mag-stat-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--ink-light);
+  text-transform: uppercase;
+}
+.mag-divider {
+  height: 1.5px;
+  background: var(--ink);
+  margin: 6px 0;
+}
+
+/* editor badge */
+.editor-badge {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 72px;
+  height: 72px;
+  background: var(--rose);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  border: 2px solid #fff;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+  z-index: 20;
+  transform: rotate(12deg);
+}
+.editor-badge.sage { background: var(--sage); }
+.editor-badge.blue { background: var(--dusty-blue); }
+
+/* ── SKILL STRIP ── */
+.skill-strip {
+  position: absolute;
+  background: var(--ink);
+  padding: 16px 24px;
+  z-index: 12;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.skill-pill {
+  padding: 4px 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.75);
+  text-transform: uppercase;
+}
+.skill-pill.hi { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+/* ── CONTACT CARD ── */
+.contact-card {
+  position: absolute;
+  background: var(--paper);
+  border: 1px solid var(--paper-aged);
+  padding: 20px 24px;
+  box-shadow: 4px 4px 0 var(--ink);
+  z-index: 12;
+}
+.contact-kicker {
+  font-size: 9px;
+  letter-spacing: 5px;
+  color: var(--ink-light);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.contact-name {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 32px;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.contact-line {
+  font-size: 12px;
+  color: var(--ink-mid);
+  line-height: 2;
+  letter-spacing: 1px;
+}
+.contact-line a { color: var(--rose); text-decoration: none; border-bottom: 1px solid currentColor; }
+
+/* ── HANDWRITTEN ANNOTATION ── */
+.anno {
+  position: absolute;
+  font-family: 'Caveat', cursive;
+  color: var(--rose);
+  z-index: 20;
+  pointer-events: none;
+  line-height: 1.2;
+}
+</style>
+</head>
+<body>
+
+<div class="canvas">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div class="tape" style="width:56px; height:20px; top:-10px; left:70px; transform:rotate(-5deg);"></div>
+    <div class="tape" style="width:44px; height:20px; top:-10px; right:90px; transform:rotate(4deg);"></div>
+    <div class="hero-name">JAMIE <span class="accent">LEE</span></div>
+    <div class="hero-rule"></div>
+    <div class="hero-sub">Product Designer &nbsp;·&nbsp; San Francisco &nbsp;·&nbsp; 2004</div>
+  </div>
+
+  <!-- ══ ABOUT ══ -->
+  <div class="about-block" style="top:280px; left:28px; transform:rotate(1.5deg);">
+    <div class="tape" style="width:50px; height:18px; top:-9px; left:30px; transform:rotate(-3deg);"></div>
+    <div class="about-kicker">About</div>
+    <div class="about-name">hi, i'm<br/>jamie.</div>
+    <div class="about-rule"></div>
+    <div class="about-body">I make digital things feel human. Six years across fintech, health, and consumer apps. I care most about the boring hard parts — onboarding, empty states, error flows — the stuff that makes a product trustworthy.</div>
+  </div>
+
+  <!-- ══ STICKY NOTES ══ -->
+  <div class="sticky" style="top:278px; right:80px; width:168px; background:#e8d98a; transform:rotate(-3.5deg);">
+    <strong>open for work</strong><br/>
+    full-time · freelance<br/>
+    hi@jamielee.co
+  </div>
+
+  <div class="sticky" style="top:620px; left:22px; width:152px; background:#c8d8b8; transform:rotate(2.5deg); font-size:15px;">
+    tools:<br/>
+    figma ✓<br/>
+    framer ✓<br/>
+    notion ✓
+  </div>
+
+  <div class="sticky" style="top:1380px; right:50px; width:162px; background:#d8c8b0; transform:rotate(-2deg);">
+    "design is the<br/>stuff nobody<br/>notices when<br/>it works" ✦
+    <div style="font-size:13px; color:var(--ink-light); margin-top:4px;">— me, 2am</div>
+  </div>
+
+  <!-- ══ TORN STRIP 1 ══ -->
+  <div class="torn" style="top:488px;">
+    <div class="torn-inner" style="background:#b8705a; opacity:0.85;"></div>
+  </div>
+
+  <!-- ══ NEWSPAPER CLIPPING 1 ══ -->
+  <div class="clipping" style="top:560px; left:200px; transform:rotate(1deg); width:380px;">
+    <div class="clip-kicker">Design · Technology</div>
+    <div class="clip-headline">Local Designer Cuts Cart<br/>Abandonment by 18%</div>
+    <div class="clip-body">
+      A redesigned checkout flow — collapsing six steps into two — delivered a 22% lift in conversion within the first month of launch. Cart abandonment fell 18%. The key insight, according to the designer, was "defaulting to guest checkout and removing every field that wasn't strictly necessary."
+
+      The project ran over six weeks, with four rounds of A/B testing before final rollout. The client, a mid-sized apparel retailer, reported the change contributed to a significant revenue lift in Q3.
+    </div>
+    <div class="clip-byline">The Design Observer &nbsp;·&nbsp; Nov 2003</div>
+  </div>
+
+  <!-- annotation on clipping -->
+  <div class="anno" style="top:668px; left:196px; transform:rotate(-8deg); font-size:18px;">← my work!</div>
+
+  <!-- ══ PULL QUOTE ══ -->
+  <div class="pull-quote" style="top:570px; right:30px; max-width:240px; transform:rotate(-1.5deg);">
+    <blockquote>"The best design decision is usually the one where you remove something."</blockquote>
+    <cite>Jamie Lee · Design Weekly Interview</cite>
+  </div>
+
+  <!-- ══ MAG SPREAD 1 — FINTECH ══ -->
+  <div class="mag-spread" style="top:830px; left:28px; width:320px; transform:rotate(-2deg);">
+    <div class="tape" style="width:48px; height:18px; top:-9px; left:40px; transform:rotate(-4deg);"></div>
+    <div class="editor-badge">Editor's<br/>Pick</div>
+    <div class="mag-label">Case Study — 001</div>
+    <div class="mag-title">Nova Bank:<br/>Mobile Redesign</div>
+    <div class="mag-row">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="screen-bank">
+            <div class="bank-header">NOVA BANK</div>
+            <div class="bank-balance">$4,820.50</div>
+            <div class="bank-sub">CHECKING · ●●●● 4291</div>
+            <div class="bank-card">
+              <div class="bank-card-row">
+                <div class="bank-card-num">●●●● ●●●● 4291</div>
+                <div class="bank-card-logo"></div>
+              </div>
+            </div>
+            <div class="bank-txn">
+              <span class="bank-txn-name">Whole Foods</span>
+              <span class="bank-txn-amt">−$62.40</span>
+            </div>
+            <div class="bank-txn">
+              <span class="bank-txn-name">Payroll</span>
+              <span class="bank-txn-amt pos">+$3,200</span>
+            </div>
+            <div class="bank-txn">
+              <span class="bank-txn-name">Netflix</span>
+              <span class="bank-txn-amt">−$15.99</span>
+            </div>
+            <div class="bank-txn">
+              <span class="bank-txn-name">Venmo</span>
+              <span class="bank-txn-amt pos">+$40.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mag-copy">
+        <div class="mag-copy-body">Rebuilt onboarding for 2M users. Old UI was a desktop port with zero mobile thinking.</div>
+        <div class="mag-divider"></div>
+        <div class="mag-stat">+62%</div>
+        <div class="mag-stat-label">Onboarding completion</div>
+        <div style="margin-top:4px;">
+          <div class="mag-stat" style="font-size:24px;">−40%</div>
+          <div class="mag-stat-label">Support tickets</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MAG SPREAD 2 — HEALTH ══ -->
+  <div class="mag-spread" style="top:820px; left:390px; width:300px; transform:rotate(1.5deg);">
+    <div class="tape" style="width:44px; height:18px; top:-9px; right:50px; transform:rotate(3deg);"></div>
+    <div class="editor-badge sage" style="transform:rotate(-10deg); top:-12px; right:-12px;">Best in<br/>Class</div>
+    <div class="mag-label">Case Study — 002</div>
+    <div class="mag-title">Vitals:<br/>Health Tracker</div>
+    <div class="mag-row">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="screen-health">
+            <div class="health-date">WED · MAY 14</div>
+            <div class="health-greeting">Good morning,<br/>Jamie.</div>
+            <div class="health-ring">
+              <span class="health-ring-pct">74%</span>
+            </div>
+            <div class="health-habit">
+              <div class="habit-dot" style="background:#6e8f72;"></div>
+              <span class="habit-name">Water · 6 of 8</span>
+              <span class="habit-check">✓</span>
+            </div>
+            <div class="health-habit">
+              <div class="habit-dot" style="background:#a87060;"></div>
+              <span class="habit-name">Movement · 20 min</span>
+              <span class="habit-check">✓</span>
+            </div>
+            <div class="health-habit">
+              <div class="habit-dot" style="background:#6a8ea8;"></div>
+              <span class="habit-name">Sleep · 7h 20m</span>
+              <span class="habit-check" style="opacity:0.3;">○</span>
+            </div>
+            <div class="health-habit">
+              <div class="habit-dot" style="background:#b89040;"></div>
+              <span class="habit-name">Meals · logged</span>
+              <span class="habit-check">✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mag-copy">
+        <div class="mag-copy-body">Zero to one in 4 months. Scrapped the dashboard after round-2 testing. Users wanted one tap, not charts.</div>
+        <div class="mag-divider"></div>
+        <div class="mag-stat">4.8★</div>
+        <div class="mag-stat-label">App Store rating</div>
+        <div style="margin-top:4px;">
+          <div class="mag-stat" style="font-size:24px;">50k</div>
+          <div class="mag-stat-label">Downloads, month 1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MAG SPREAD 3 — CHECKOUT ══ -->
+  <div class="mag-spread" style="top:1220px; left:160px; width:300px; transform:rotate(-1deg);">
+    <div class="tape" style="width:44px; height:18px; top:-9px; left:50px; transform:rotate(-2deg);"></div>
+    <div class="editor-badge blue" style="transform:rotate(8deg); top:-12px; right:-12px;">A/B<br/>Winner</div>
+    <div class="mag-label">Case Study — 003</div>
+    <div class="mag-title">ThreadCo:<br/>Checkout Overhaul</div>
+    <div class="mag-row">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="screen-checkout">
+            <div class="co-header">CHECKOUT</div>
+            <div class="co-title">Your Order</div>
+            <div class="co-item">
+              <div class="co-item-img"></div>
+              <div class="co-item-name">Linen Shirt<br/>Size M · Ecru</div>
+              <div class="co-item-price">$89</div>
+            </div>
+            <div class="co-item">
+              <div class="co-item-img" style="background:#b8a07a;"></div>
+              <div class="co-item-name">Canvas Tote<br/>Natural</div>
+              <div class="co-item-price">$34</div>
+            </div>
+            <div class="co-divider"></div>
+            <div class="co-total">
+              <span class="co-total-label">TOTAL</span>
+              <span class="co-total-val">$123.00</span>
+            </div>
+            <div class="co-btn">PLACE ORDER →</div>
+          </div>
+        </div>
+      </div>
+      <div class="mag-copy">
+        <div class="mag-copy-body">6 steps → 2. Cart abandonment was bleeding $2M/year. Four-week A/B test, shipped in six weeks.</div>
+        <div class="mag-divider"></div>
+        <div class="mag-stat">+22%</div>
+        <div class="mag-stat-label">Conversion rate</div>
+        <div style="margin-top:4px;">
+          <div class="mag-stat" style="font-size:24px;">−18%</div>
+          <div class="mag-stat-label">Cart abandonment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CLIPPING 2 ══ -->
+  <div class="clipping" style="top:1240px; right:28px; width:310px; transform:rotate(2deg);">
+    <div class="clip-kicker">Profile</div>
+    <div class="clip-headline">"The Portfolio That Ships"</div>
+    <div class="clip-body">
+      Jamie Lee is a product designer known for her obsessive attention to onboarding flows, error states, and the unsexy parts of design that make products feel trustworthy. Her work spans fintech, health, and e-commerce.
+    </div>
+    <div class="clip-byline">Designer Weekly &nbsp;·&nbsp; Vol. 12</div>
+  </div>
+
+  <!-- ══ TORN STRIP 2 ══ -->
+  <div class="torn" style="top:1570px;">
+    <div class="torn-inner" style="background:#6a8ea8; opacity:0.7;"></div>
+  </div>
+
+  <!-- ══ SKILL STRIP ══ -->
+  <div class="skill-strip" style="top:1640px; left:28px; right:28px; transform:rotate(-0.5deg);">
+    <span style="font-family:'Special Elite',cursive; font-size:10px; letter-spacing:4px; color:rgba(255,255,255,0.4); margin-right:8px;">SKILLS</span>
+    <span class="skill-pill hi">UX Research</span>
+    <span class="skill-pill">Figma</span>
+    <span class="skill-pill">Prototyping</span>
+    <span class="skill-pill hi">Design Systems</span>
+    <span class="skill-pill">0→1 Product</span>
+    <span class="skill-pill">A/B Testing</span>
+    <span class="skill-pill">iOS · Android</span>
+    <span class="skill-pill hi">Conversion Opt.</span>
+  </div>
+
+  <!-- ══ CONTACT CARD ══ -->
+  <div class="contact-card" style="top:1790px; left:50%; transform:translateX(-50%) rotate(-1deg); width:380px;">
+    <div class="tape" style="width:52px; height:18px; top:-9px; left:60px; transform:rotate(-4deg);"></div>
+    <div class="tape" style="width:44px; height:18px; top:-9px; right:80px; transform:rotate(3deg);"></div>
+    <div class="contact-kicker">Get in touch</div>
+    <div class="contact-name">Let's work together.</div>
+    <div class="contact-line">
+      <a href="#">hi@jamielee.co</a><br/>
+      <a href="#">instagram · @jamielee</a><br/>
+      <a href="#">resume · PDF download</a>
+    </div>
+  </div>
+
+  <!-- handwritten annotations -->
+  <div class="anno" style="top:846px; right:26px; font-size:19px; transform:rotate(4deg);">cut from<br/>the mag ↓</div>
+  <div class="anno" style="top:1206px; left:26px; font-size:17px; transform:rotate(-5deg);">fav project →</div>
+  <div class="anno" style="top:1750px; left:40px; font-size:18px; transform:rotate(-3deg);">↑ real skills i promise</div>
+
+</div>
+
+</body>
+</html>

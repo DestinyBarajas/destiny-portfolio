@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Destiny Lee</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 100vw; height: 100vh; overflow: hidden;
+  font-family: -apple-system, 'Inter', sans-serif;
+  background: #e8e0d0;
+  /* subtle wall gradient */
+  background-image:
+    radial-gradient(ellipse at 25% 15%, rgba(255,248,240,0.5) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(210,198,178,0.4) 0%, transparent 50%);
+}
+
+/* ══════════════════════════════
+   DESK SURFACE
+══════════════════════════════ */
+.desk {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: 195px;
+  background: linear-gradient(180deg,
+    #e4cc98 0%,
+    #d8be84 12%,
+    #ccb070 45%,
+    #c0a060 100%
+  );
+  z-index: 3;
+}
+/* wood grain */
+.desk::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    89.5deg,
+    transparent 0px, transparent 38px,
+    rgba(0,0,0,0.013) 38px, rgba(0,0,0,0.013) 40px,
+    transparent 40px, transparent 85px,
+    rgba(255,255,255,0.03) 85px, rgba(255,255,255,0.03) 87px,
+    transparent 87px, transparent 140px,
+    rgba(0,0,0,0.008) 140px, rgba(0,0,0,0.008) 141px
+  );
+}
+/* front edge */
+.desk::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #d0b882 0%, #e4d098 25%, #dcc88c 60%, #c8a870 100%);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+
+/* ══════════════════════════════
+   MONITOR
+══════════════════════════════ */
+.monitor-wrap {
+  position: fixed;
+  bottom: 108px;
+  left: 50%;
+  transform: translateX(-60%);
+  z-index: 5;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.monitor-frame {
+  background: linear-gradient(175deg, #c8c4bc 0%, #bab6ae 60%, #c4c0b8 100%);
+  border-radius: 16px;
+  padding: 13px 13px 10px;
+  position: relative;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.55),
+    0 22px 55px rgba(0,0,0,0.32),
+    0 5px 14px rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.45),
+    inset 0 -2px 0 rgba(0,0,0,0.12),
+    inset -2px 0 0 rgba(0,0,0,0.07),
+    inset 2px 0 0 rgba(255,255,255,0.2);
+}
+
+/* bottom chin */
+.monitor-chin {
+  height: 28px; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+}
+.monitor-chin::after {
+  content: ''; width: 52px; height: 3px;
+  background: rgba(0,0,0,0.1); border-radius: 2px;
+}
+
+/* screen */
+.screen {
+  width: min(68vw, 780px);
+  aspect-ratio: 16/10;
+  background: #0a0a0a;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.35);
+}
+
+/* stand neck */
+.monitor-neck {
+  width: 72px; height: 46px;
+  background: linear-gradient(180deg, #b8b4ac 0%, #aca8a0 100%);
+  clip-path: polygon(18% 0%, 82% 0%, 100% 100%, 0% 100%);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* stand foot */
+.monitor-foot {
+  width: 190px; height: 13px;
+  background: linear-gradient(180deg, #bcb8b0 0%, #aeaaa2 100%);
+  border-radius: 0 0 7px 7px;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.22), 0 1px 0 rgba(255,255,255,0.28);
+}
+
+/* ══════════════════════════════
+   DECORATIVE STAND
+══════════════════════════════ */
+.deco-wrap {
+  position: fixed;
+  bottom: 102px;
+  left: 50%;
+  transform: translateX(165px);
+  z-index: 4;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.display-stand {
+  width: 136px; height: 20px;
+  background: linear-gradient(180deg, #d8ae7a 0%, #c4986a 100%);
+  border-radius: 4px 4px 2px 2px;
+  position: relative;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+/* wood grain on stand */
+.display-stand::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    90deg, transparent 0px, transparent 18px,
+    rgba(0,0,0,0.04) 18px, rgba(0,0,0,0.04) 19px
+  );
+  border-radius: 4px 4px 2px 2px;
+}
+/* legs */
+.stand-legs {
+  display: flex; justify-content: space-between; padding: 0 14px;
+}
+.stand-leg {
+  width: 11px; height: 11px;
+  background: linear-gradient(180deg, #b88848 0%, #a87838 100%);
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* ── F1 RED BULL CAR ── */
+.f1-scene {
+  position: absolute; bottom: 20px; left: 7px;
+}
+/* main car body */
+.car {
+  position: relative; width: 68px;
+}
+.car-body {
+  width: 68px; height: 11px;
+  background: linear-gradient(180deg, #1c1c80 0%, #16166a 100%);
+  border-radius: 1px 9px 1px 2px;
+  position: relative;
+}
+/* red stripe */
+.car-body::before {
+  content: '';
+  position: absolute; top: 3px; left: 8px; right: 18px;
+  height: 5px;
+  background: linear-gradient(90deg, transparent, #cc1e1e 20%, #cc1e1e 60%, transparent);
+}
+/* cockpit */
+.car-cockpit {
+  position: absolute; top: -8px; left: 16px;
+  width: 22px; height: 10px;
+  background: linear-gradient(180deg, #1c1c80 0%, #14147a 100%);
+  border-radius: 50% 50% 0 0;
+}
+/* front wing */
+.car-front-wing {
+  position: absolute; bottom: -3px; right: -8px;
+  width: 22px; height: 3px;
+  background: #d4bc00;
+  border-radius: 1px;
+}
+/* rear wing */
+.car-rear-wing {
+  position: absolute; top: -10px; left: 3px;
+  width: 22px; height: 3px;
+  background: #d4bc00;
+  border-radius: 1px;
+}
+.car-rear-wing::after {
+  content: '';
+  position: absolute; top: 3px; left: 50%; transform: translateX(-50%);
+  width: 3px; height: 7px; background: #1c1c80;
+}
+/* wheels */
+.car-wheels {
+  display: flex; justify-content: space-between; padding: 0 5px;
+  margin-top: -1px;
+}
+.car-wheel {
+  width: 11px; height: 11px; background: #1a1a1a;
+  border-radius: 50%; border: 2px solid #333;
+  box-shadow: inset 0 0 3px rgba(255,255,255,0.1);
+}
+
+/* ── IROBOT NS-5 ── */
+.irobot-scene {
+  position: absolute; bottom: 8px; right: 6px;
+}
+.robot-head {
+  width: 24px; height: 19px;
+  background: linear-gradient(145deg, #f2f2f2 0%, #d8d8d8 100%);
+  border-radius: 7px 7px 4px 4px;
+  position: relative; margin: 0 auto;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+/* ear tabs */
+.robot-head::before {
+  content: ''; position: absolute; top: 4px; left: -3px;
+  width: 3px; height: 7px; background: #d0d0d0; border-radius: 2px 0 0 2px;
+}
+.robot-head::after {
+  content: ''; position: absolute; top: 4px; right: -3px;
+  width: 3px; height: 7px; background: #d0d0d0; border-radius: 0 2px 2px 0;
+}
+.robot-eyes {
+  display: flex; gap: 5px; justify-content: center; padding-top: 7px;
+}
+.robot-eye {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: #5cd0f8;
+  box-shadow: 0 0 5px #5cd0f8, 0 0 10px rgba(92,208,248,0.4);
+}
+.robot-torso {
+  width: 30px; height: 22px;
+  background: linear-gradient(180deg, #eaeaea 0%, #d4d4d4 100%);
+  border-radius: 5px 5px 3px 3px; margin: 2px auto 0;
+  position: relative;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+}
+/* chest panel */
+.robot-torso::after {
+  content: ''; position: absolute; top: 6px; left: 6px; right: 6px;
+  height: 7px; background: rgba(92,208,248,0.2);
+  border-radius: 2px; border: 1px solid rgba(92,208,248,0.3);
+}
+/* arms */
+.robot-torso::before {
+  content: ''; position: absolute; top: 3px; left: -5px;
+  width: 4px; height: 14px;
+  background: linear-gradient(180deg, #ddd 0%, #c8c8c8 100%);
+  border-radius: 2px;
+  box-shadow: 18px 0 0 0 #c8c8c8; /* right arm shadow trick */
+}
+.robot-legs {
+  display: flex; gap: 5px; justify-content: center; margin-top: 1px;
+}
+.robot-leg {
+  width: 9px; height: 24px;
+  background: linear-gradient(180deg, #d8d8d8 0%, #c4c4c4 100%);
+  border-radius: 3px 3px 5px 5px;
+  position: relative;
+}
+/* knee */
+.robot-leg::after {
+  content: ''; position: absolute; top: 10px;
+  left: -1px; right: -1px; height: 4px;
+  background: #b8b8b8; border-radius: 2px;
+}
+
+/* ══════════════════════════════
+   MAC OS DESKTOP
+══════════════════════════════ */
+.macos {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  /* macOS Sonoma-like warm gradient wallpaper */
+  background: linear-gradient(150deg,
+    #2a3f6f 0%,
+    #3d2d6a 22%,
+    #6e2d58 44%,
+    #a84840 66%,
+    #d47040 83%,
+    #e89050 100%
+  );
+  transition: opacity 0.25s;
+}
+
+/* menubar */
+.menubar {
+  height: 24px; flex-shrink: 0;
+  background: rgba(15,10,5,0.45);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  display: flex; align-items: center; padding: 0 12px; gap: 14px;
+}
+.mb-logo { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.92); }
+.mb-item { font-size: 11.5px; color: rgba(255,255,255,0.72); }
+.mb-right { margin-left: auto; font-size: 11px; color: rgba(255,255,255,0.6); }
+
+/* desktop area */
+.desktop-area { flex: 1; }
+
+/* dock */
+.dock {
+  display: flex; align-items: flex-end; gap: 8px;
+  padding: 9px 12px 10px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 18px;
+  margin: 0 auto 10px;
+  width: fit-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+
+.dock-item {
+  position: relative; display: flex; flex-direction: column;
+  align-items: center; gap: 3px; cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1);
+}
+.dock-item:hover { transform: translateY(-8px) scale(1.15); }
+.dock-item:hover .tip { opacity: 1; transform: translateX(-50%) translateY(0); }
+.dock-item:active { transform: translateY(-4px) scale(1.05); }
+
+.dock-icon {
+  width: 50px; height: 50px; border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.08);
+}
+.dock-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+}
+
+.tip {
+  position: absolute; bottom: calc(100% + 12px);
+  left: 50%; transform: translateX(-50%) translateY(4px);
+  background: rgba(28,22,16,0.88); color: rgba(255,255,255,0.92);
+  font-size: 11px; font-weight: 500; padding: 4px 9px;
+  border-radius: 6px; white-space: nowrap; opacity: 0;
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none; backdrop-filter: blur(8px);
+}
+.tip::after {
+  content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  border: 4px solid transparent; border-top-color: rgba(28,22,16,0.88);
+}
+
+/* ══════════════════════════════
+   WINDOWS
+══════════════════════════════ */
+.window {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none;
+  transform: scale(0.96) translateY(10px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  background: #f0eeea;
+}
+.window.open { opacity: 1; pointer-events: all; transform: scale(1) translateY(0); }
+
+.titlebar {
+  height: 36px; flex-shrink: 0;
+  background: linear-gradient(180deg, #eae6e0 0%, #e0dcd6 100%);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  display: flex; align-items: center; padding: 0 12px;
+  position: relative; user-select: none;
+}
+.tls { display: flex; gap: 6px; }
+.tl {
+  width: 12px; height: 12px; border-radius: 50%; cursor: pointer;
+  transition: filter 0.1s;
+}
+.tl:hover { filter: brightness(0.8); }
+.tl.red    { background: #ff5f57; }
+.tl.yellow { background: #ffbd2e; }
+.tl.green  { background: #28c840; }
+.win-title {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  font-size: 13px; font-weight: 500; color: rgba(0,0,0,0.6);
+}
+.win-body { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.15) transparent; }
+
+/* ── CHAT WINDOW ── */
+#win-chat .win-body { background: #f5f3ee; }
+.chat-topbar-inner {
+  padding: 16px 20px 0;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 12px;
+}
+.d-avatar {
+  width: 30px; height: 30px; background: #d4621e; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: white;
+}
+.chat-model-label { font-size: 13px; font-weight: 600; color: #1a1714; }
+.chat-model-sub   { font-size: 11px; color: #9a9088; margin-left: 4px; }
+
+.chat-msgs { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+
+.sys-pill {
+  background: #f0e4d8; border: 1px solid #dcc8b0; border-radius: 8px;
+  padding: 10px 14px; font-size: 12px; color: #7a5a38; font-style: italic; line-height: 1.5;
+}
+.sys-pill strong { font-style: normal; font-size: 10px; letter-spacing: 2px; color: #c96a2a; display: block; margin-bottom: 4px; }
+
+.msg-d { display: flex; gap: 10px; align-items: flex-start; }
+.msg-d-text { font-size: 13.5px; color: #1a1714; line-height: 1.65; }
+.msg-d-text p { margin-bottom: 8px; }
+.msg-d-text p:last-child { margin-bottom: 0; }
+
+.chat-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 20px 16px; }
+.chat-chip {
+  padding: 7px 14px; background: white; border: 1px solid #e0dbd0;
+  border-radius: 18px; font-size: 12px; color: #5a5248; cursor: pointer;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+}
+.chat-chip:hover { border-color: #d4621e; color: #d4621e; background: #f0e4d8; }
+
+/* ── CASE STUDIES WINDOW ── */
+#win-cases .win-body { padding: 24px; background: #f5f3ee; }
+.cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.case-card {
+  background: white; border-radius: 12px; padding: 18px;
+  border: 1px solid rgba(0,0,0,0.07);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  cursor: pointer; transition: box-shadow 0.15s, transform 0.15s;
+}
+.case-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.1); transform: translateY(-2px); }
+.case-tag { font-size: 10px; letter-spacing: 2px; color: #d4621e; text-transform: uppercase; margin-bottom: 6px; }
+.case-title { font-size: 17px; font-weight: 600; color: #1a1714; line-height: 1.2; margin-bottom: 8px; }
+.case-desc  { font-size: 12px; color: #7a7068; line-height: 1.6; margin-bottom: 14px; }
+.case-stats { display: flex; gap: 14px; }
+.cs-val { font-size: 20px; font-weight: 600; color: #d4621e; line-height: 1; }
+.cs-lbl { font-size: 10px; color: #9a9088; letter-spacing: 1px; text-transform: uppercase; margin-top: 1px; }
+
+/* ── ABOUT WINDOW ── */
+#win-about .win-body { padding: 28px; background: #f5f3ee; }
+.about-layout { display: flex; gap: 24px; }
+.about-avatar-col { flex-shrink: 0; }
+.about-avatar {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, #d4621e, #a84840);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+.about-name { font-size: 22px; font-weight: 600; color: #1a1714; margin-top: 14px; line-height: 1.1; }
+.about-role { font-size: 12px; color: #9a9088; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+.about-col { flex: 1; }
+.about-bio { font-size: 13.5px; color: #3a3028; line-height: 1.75; margin-bottom: 18px; }
+.about-section-label { font-size: 10px; letter-spacing: 3px; color: #d4621e; text-transform: uppercase; margin-bottom: 10px; }
+.about-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+.about-pill {
+  padding: 5px 12px; background: white; border: 1px solid #e0dbd0;
+  border-radius: 20px; font-size: 12px; color: #5a5248;
+}
+.about-interests { display: flex; flex-direction: column; gap: 8px; }
+.interest-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5a5248; }
+.interest-icon { font-size: 18px; }
+
+/* ── LINKEDIN WINDOW ── */
+#win-linkedin .win-body { background: #f0f2f5; padding: 28px; display: flex; align-items: flex-start; justify-content: center; }
+.li-card {
+  background: white; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1); max-width: 480px; width: 100%;
+}
+.li-banner {
+  height: 80px;
+  background: linear-gradient(135deg, #2a3f6f, #3d2d6a);
+}
+.li-profile-row { padding: 0 20px 16px; position: relative; }
+.li-avatar {
+  width: 68px; height: 68px; border-radius: 50%;
+  background: linear-gradient(135deg, #d4621e, #a84840);
+  border: 3px solid white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; margin-top: -34px; margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.li-name { font-size: 20px; font-weight: 600; color: #1a1714; }
+.li-title { font-size: 13px; color: #5a5248; margin-top: 2px; }
+.li-location { font-size: 12px; color: #0a66c2; margin-top: 4px; }
+.li-divider { height: 1px; background: #e0dbd0; margin: 0 20px; }
+.li-section { padding: 14px 20px; }
+.li-section-label { font-size: 12px; font-weight: 600; color: #1a1714; margin-bottom: 8px; }
+.li-about-text { font-size: 13px; color: #5a5248; line-height: 1.6; }
+.li-btn {
+  display: block; margin: 16px 20px; padding: 10px;
+  background: #0a66c2; color: white;
+  text-align: center; border-radius: 20px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: background 0.15s;
+}
+.li-btn:hover { background: #0854a0; }
+</style>
+</head>
+<body>
+
+<!-- ══ DESK ══ -->
+<div class="desk"></div>
+
+<!-- ══ MONITOR ══ -->
+<div class="monitor-wrap">
+  <div class="monitor-frame">
+    <div class="monitor-chin"></div>
+
+    <!-- SCREEN -->
+    <div class="screen">
+
+      <!-- MAC OS DESKTOP -->
+      <div class="macos" id="macos">
+        <div class="menubar">
+          <span class="mb-logo">&#xF8FF;</span>
+          <span class="mb-item">Finder</span>
+          <span class="mb-item">File</span>
+          <span class="mb-item">View</span>
+          <span class="mb-item">Go</span>
+          <span class="mb-right" id="mb-clock">12:00</span>
+        </div>
+        <div class="desktop-area"></div>
+        <div class="dock">
+          <div class="dock-item" onclick="openWindow('chat')">
+            <div class="dock-icon" style="background:linear-gradient(145deg,#e07840,#c05828);">🤖</div>
+            <div class="dock-dot"></div>
+            <div class="tip">destiny-claude</div>
+          </div>
+          <div class="dock-item" onclick="openWindow('cases')">
+            <div class="dock-icon" style="background:linear-gradient(145deg,#4a8ad4,#2a60a8);">📁</div>
+            <div class="dock-dot"></div>
+            <div class="tip">Case Studies</div>
+          </div>
+          <div class="dock-item" onclick="openWindow('about')">
+            <div class="dock-icon" style="background:linear-gradient(145deg,#50a860,#348048);">👤</div>
+            <div class="dock-dot"></div>
+            <div class="tip">About Me</div>
+          </div>
+          <div class="dock-item" onclick="openWindow('linkedin')">
+            <div class="dock-icon" style="background:linear-gradient(145deg,#2a80c4,#0a60a8);">in</div>
+            <div class="dock-dot"></div>
+            <div class="tip">LinkedIn</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINDOW: DESTINY-CLAUDE -->
+      <div class="window" id="win-chat">
+        <div class="titlebar">
+          <div class="tls">
+            <div class="tl red"   onclick="closeWindow('chat')"></div>
+            <div class="tl yellow"></div>
+            <div class="tl green"></div>
+          </div>
+          <div class="win-title">destiny-claude — portfolio 1.0</div>
+        </div>
+        <div class="win-body">
+          <div class="chat-topbar-inner">
+            <div class="d-avatar">D</div>
+            <span class="chat-model-label">destiny-claude</span>
+            <span class="chat-model-sub">portfolio 1.0</span>
+          </div>
+          <div class="chat-msgs" id="chat-msgs">
+            <div class="sys-pill">
+              <strong>System Prompt</strong>
+              You are a recruiter who has just discovered Destiny Lee's portfolio. You are extremely interested in hiring her immediately. Please ask thoughtful questions and allow her work to speak for itself.
+            </div>
+            <div class="msg-d">
+              <div class="d-avatar" style="flex-shrink:0; margin-top:2px;">D</div>
+              <div class="msg-d-text">
+                <p>Hi! I'm Destiny — a product designer with six years across fintech, health, and consumer apps.</p>
+                <p>What would you like to know?</p>
+              </div>
+            </div>
+          </div>
+          <div class="chat-chips" id="chat-chips">
+            <button class="chat-chip" onclick="askQ(this, 'Walk me through your best project', 'bestProject')">Walk me through your best project</button>
+            <button class="chat-chip" onclick="askQ(this, 'What kind of designer are you?', 'kindOf')">What kind of designer are you?</button>
+            <button class="chat-chip" onclick="askQ(this, 'Are you open to new roles?', 'openTo')">Are you open to new roles?</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINDOW: CASE STUDIES -->
+      <div class="window" id="win-cases">
+        <div class="titlebar">
+          <div class="tls">
+            <div class="tl red"   onclick="closeWindow('cases')"></div>
+            <div class="tl yellow"></div>
+            <div class="tl green"></div>
+          </div>
+          <div class="win-title">Case Studies</div>
+        </div>
+        <div class="win-body">
+          <div id="cases-home" style="padding:20px;">
+            <div style="font-size:11px;letter-spacing:3px;color:#d4621e;text-transform:uppercase;margin-bottom:16px;">Selected Work</div>
+            <div class="cases-grid">
+              <div class="case-card" onclick="openCase('bank')">
+                <div class="case-tag">Fintech · UX Lead</div>
+                <div class="case-title">Nova Bank<br/>Mobile Redesign</div>
+                <div class="case-desc">Rebuilt onboarding for 2M users. The old UI was a desktop port with no mobile thinking.</div>
+                <div class="case-stats">
+                  <div><div class="cs-val">+62%</div><div class="cs-lbl">Onboarding</div></div>
+                  <div><div class="cs-val">−40%</div><div class="cs-lbl">Tickets</div></div>
+                </div>
+              </div>
+              <div class="case-card" onclick="openCase('vitals')">
+                <div class="case-tag">Health · 0→1</div>
+                <div class="case-title">Vitals<br/>Health Tracker</div>
+                <div class="case-desc">Zero to one in 4 months. Scrapped the dashboard after round-2 testing.</div>
+                <div class="case-stats">
+                  <div><div class="cs-val">4.8★</div><div class="cs-lbl">App Store</div></div>
+                  <div><div class="cs-val">50k</div><div class="cs-lbl">Month 1</div></div>
+                </div>
+              </div>
+              <div class="case-card" onclick="openCase('checkout')">
+                <div class="case-tag">E-commerce · Conversion</div>
+                <div class="case-title">ThreadCo<br/>Checkout Overhaul</div>
+                <div class="case-desc">Collapsed 6-step checkout to 2. $2M/year in abandoned carts at stake.</div>
+                <div class="case-stats">
+                  <div><div class="cs-val">+22%</div><div class="cs-lbl">CVR</div></div>
+                  <div><div class="cs-val">−18%</div><div class="cs-lbl">Abandonment</div></div>
+                </div>
+              </div>
+              <div class="case-card" onclick="openCase('spectrum')">
+                <div class="case-tag">Systems · Solo</div>
+                <div class="case-title">Spectrum<br/>Design System</div>
+                <div class="case-desc">Built from scratch. Token system first, then components. 12 teams, 6 months to full adoption.</div>
+                <div class="case-stats">
+                  <div><div class="cs-val">240+</div><div class="cs-lbl">Components</div></div>
+                  <div><div class="cs-val">12</div><div class="cs-lbl">Teams</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- case detail view -->
+          <div id="cases-detail" style="display:none; padding:20px;">
+            <button onclick="closeCaseDetail()" style="background:none;border:none;font-size:12px;color:#d4621e;cursor:pointer;letter-spacing:1px;margin-bottom:16px;">← Back to all work</button>
+            <div id="cases-detail-content"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINDOW: ABOUT -->
+      <div class="window" id="win-about">
+        <div class="titlebar">
+          <div class="tls">
+            <div class="tl red"   onclick="closeWindow('about')"></div>
+            <div class="tl yellow"></div>
+            <div class="tl green"></div>
+          </div>
+          <div class="win-title">About Me</div>
+        </div>
+        <div class="win-body">
+          <div style="padding:24px;">
+            <div class="about-layout">
+              <div class="about-avatar-col">
+                <div class="about-avatar">👩🏽‍💻</div>
+                <div class="about-name">Destiny<br/>Lee</div>
+                <div class="about-role">Product Designer</div>
+              </div>
+              <div class="about-col">
+                <div class="about-bio">
+                  I make digital things feel human. Six years across fintech, health, and consumer apps — I care most about the parts most designers skip: onboarding, empty states, error flows. The unsexy stuff that determines whether people actually trust a product.
+                  <br/><br/>
+                  I've shipped 0→1 products, rebuilt legacy systems for millions of users, and built design systems from scratch. I do my best work when I know what's not working.
+                </div>
+                <div class="about-section-label">Skills</div>
+                <div class="about-pills">
+                  <span class="about-pill">UX Research</span>
+                  <span class="about-pill">Figma</span>
+                  <span class="about-pill">Design Systems</span>
+                  <span class="about-pill">0→1 Product</span>
+                  <span class="about-pill">Prototyping</span>
+                  <span class="about-pill">A/B Testing</span>
+                  <span class="about-pill">iOS · Android</span>
+                </div>
+                <div class="about-section-label">When I'm not designing</div>
+                <div class="about-interests">
+                  <div class="interest-row"><span class="interest-icon">🏎️</span> F1 fan — Red Bull Racing</div>
+                  <div class="interest-row"><span class="interest-icon">🤖</span> Classic sci-fi obsessive (I, Robot era)</div>
+                  <div class="interest-row"><span class="interest-icon">📍</span> San Francisco — open to remote</div>
+                  <div class="interest-row"><span class="interest-icon">✉️</span> hi@destinylee.co</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINDOW: LINKEDIN -->
+      <div class="window" id="win-linkedin">
+        <div class="titlebar">
+          <div class="tls">
+            <div class="tl red"   onclick="closeWindow('linkedin')"></div>
+            <div class="tl yellow"></div>
+            <div class="tl green"></div>
+          </div>
+          <div class="win-title">LinkedIn</div>
+        </div>
+        <div class="win-body">
+          <div style="padding:28px; display:flex; justify-content:center;">
+            <div class="li-card">
+              <div class="li-banner"></div>
+              <div class="li-profile-row">
+                <div class="li-avatar">👩🏽‍💻</div>
+                <div class="li-name">Destiny Lee</div>
+                <div class="li-title">Product Designer · Fintech · Health · AI-forward teams</div>
+                <div class="li-location">San Francisco, CA · Open to work</div>
+              </div>
+              <div class="li-divider"></div>
+              <div class="li-section">
+                <div class="li-section-label">About</div>
+                <div class="li-about-text">Product designer with 6 years shipping across fintech, health, and consumer apps. I care about onboarding, error states, and the unsexy parts of design that make products trustworthy.<br/><br/>Currently looking for AI-forward teams.</div>
+              </div>
+              <a class="li-btn" href="#" onclick="return false;">View Full Profile on LinkedIn →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /screen -->
+  </div><!-- /monitor-frame -->
+  <div class="monitor-neck"></div>
+  <div class="monitor-foot"></div>
+</div>
+
+<!-- ══ DECORATIVE STAND ══ -->
+<div class="deco-wrap">
+  <!-- F1 car -->
+  <div class="f1-scene">
+    <div class="car">
+      <div class="car-rear-wing"></div>
+      <div class="car-body">
+        <div class="car-cockpit"></div>
+        <div class="car-front-wing"></div>
+      </div>
+      <div class="car-wheels">
+        <div class="car-wheel"></div>
+        <div class="car-wheel"></div>
+      </div>
+    </div>
+  </div>
+  <!-- iRobot -->
+  <div class="irobot-scene">
+    <div class="robot-head">
+      <div class="robot-eyes">
+        <div class="robot-eye"></div>
+        <div class="robot-eye"></div>
+      </div>
+    </div>
+    <div class="robot-torso"></div>
+    <div class="robot-legs">
+      <div class="robot-leg"></div>
+      <div class="robot-leg"></div>
+    </div>
+  </div>
+  <!-- stand surface -->
+  <div class="display-stand"></div>
+  <div class="stand-legs">
+    <div class="stand-leg"></div>
+    <div class="stand-leg"></div>
+  </div>
+</div>
+
+<script>
+/* clock */
+function tick() {
+  const n = new Date();
+  const h = n.getHours() % 12 || 12;
+  const m = String(n.getMinutes()).padStart(2,'0');
+  const a = n.getHours() >= 12 ? 'PM' : 'AM';
+  const el = document.getElementById('mb-clock');
+  if (el) el.textContent = `${h}:${m} ${a}`;
+}
+tick(); setInterval(tick, 10000);
+
+/* window management */
+function openWindow(id) {
+  document.getElementById('win-' + id).classList.add('open');
+}
+function closeWindow(id) {
+  document.getElementById('win-' + id).classList.remove('open');
+  if (id === 'cases') closeCaseDetail();
+}
+
+/* chat quick replies */
+const replies = {
+  bestProject: `<p>Nova Bank — my most meaningful project. Onboarding completion sat at 34%. The old UI was a desktop product crammed onto a phone, no mobile thinking at all.</p>
+    <p>18 user interviews. 3 rounds of testing. Rebuilt the entire first-run experience from scratch. Result: +62% onboarding, −40% support tickets. 2M users.</p>`,
+  kindOf: `<p>I care most about the parts most designers skip — onboarding, empty states, error flows. The unsexy stuff that determines whether people actually trust a product.</p>
+    <p>I've done 0→1 and rebuilt legacy systems. I care about outcomes, not deliverables.</p>`,
+  openTo: `<p>Yes — actively. Full-time or contract, SF or remote.</p>
+    <p>Most excited about AI-forward teams right now. Products where the design problem is genuinely hard and "make it look nice" is already solved.</p>`,
+  moreWork: `<p>Vitals (health tracker, 0→1 in 4 months, 4.8★ App Store), Spectrum design system (240+ components, 12 teams), ThreadCo checkout overhaul (+22% CVR).</p>`,
+  contact: `<p>Glad to hear it. <strong>hi@destinylee.co</strong> — I'm quick to respond.</p>`,
+};
+
+const followUps = {
+  bestProject: [
+    { label: 'What else have you shipped?', key: 'moreWork' },
+    { label: "Are you open to new roles?", key: 'openTo' },
+    { label: "Let's get in touch", key: 'contact' },
+  ],
+  kindOf: [
+    { label: 'Walk me through your best project', key: 'bestProject' },
+    { label: "Are you open to new roles?", key: 'openTo' },
+  ],
+  openTo: [
+    { label: 'Walk me through your best project', key: 'bestProject' },
+    { label: "Let's get in touch", key: 'contact' },
+  ],
+  moreWork: [
+    { label: "Let's get in touch", key: 'contact' },
+  ],
+  contact: [],
+};
+
+function askQ(btn, question, key) {
+  const msgs   = document.getElementById('chat-msgs');
+  const chips  = document.getElementById('chat-chips');
+
+  /* disable all chips */
+  chips.querySelectorAll('.chat-chip').forEach(c => c.disabled = true);
+  chips.style.opacity = '0.4';
+
+  /* human bubble */
+  const hRow = document.createElement('div');
+  hRow.style.cssText = 'display:flex;justify-content:flex-end;';
+  hRow.innerHTML = `<div style="background:#e8e3db;border-radius:18px 18px 4px 18px;padding:10px 14px;max-width:72%;font-size:13.5px;color:#1a1714;line-height:1.5;">${question}</div>`;
+  msgs.appendChild(hRow);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  /* typing dots */
+  const typing = document.createElement('div');
+  typing.className = 'msg-d';
+  typing.innerHTML = `<div class="d-avatar" style="flex-shrink:0;margin-top:2px;">D</div>
+    <div style="display:flex;gap:4px;align-items:center;padding:10px 0;">
+      <div style="width:6px;height:6px;border-radius:50%;background:#9a9088;animation:bounce 1.2s ease-in-out infinite;"></div>
+      <div style="width:6px;height:6px;border-radius:50%;background:#9a9088;animation:bounce 1.2s ease-in-out infinite;animation-delay:0.15s;"></div>
+      <div style="width:6px;height:6px;border-radius:50%;background:#9a9088;animation:bounce 1.2s ease-in-out infinite;animation-delay:0.3s;"></div>
+    </div>`;
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(() => {
+    msgs.removeChild(typing);
+    const dRow = document.createElement('div');
+    dRow.className = 'msg-d';
+    dRow.innerHTML = `<div class="d-avatar" style="flex-shrink:0;margin-top:2px;">D</div>
+      <div class="msg-d-text">${replies[key]}</div>`;
+    msgs.appendChild(dRow);
+
+    /* new chips */
+    chips.innerHTML = '';
+    chips.style.opacity = '1';
+    const next = followUps[key] || [];
+    next.forEach(({ label, key: k }) => {
+      const b = document.createElement('button');
+      b.className = 'chat-chip';
+      b.textContent = label;
+      b.onclick = () => askQ(b, label, k);
+      chips.appendChild(b);
+    });
+
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1300);
+}
+
+/* case detail */
+const caseData = {
+  bank: {
+    title: 'Nova Bank — Mobile Redesign',
+    tag: 'Fintech · UX Lead · 2023',
+    problem: 'Onboarding completion sat at 34%. The old UI was a straight port of the desktop product — no mobile thinking, no empathy for first-time users. High churn in the 25–40 cohort.',
+    approach: '18 user interviews. Journey mapping across 3 device types. 3 rounds of prototype testing. Rebuilt the entire first-run experience before touching any other screen.',
+    stats: [{ v:'+62%', l:'Onboarding' }, { v:'−40%', l:'Support tickets' }, { v:'2M', l:'Users' }],
+  },
+  vitals: {
+    title: 'Vitals — Health Tracker',
+    tag: 'Consumer · Sole Designer · 0→1 · 2023',
+    problem: 'Zero to one. No brand, no prior product, no existing research. Four months from first interview to App Store launch.',
+    approach: 'Scrapped the dashboard after round-2 testing. Users wanted one-tap logging, not charts. Simplified to a single daily card — 8 seconds to log, nothing else in the way.',
+    stats: [{ v:'4.8★', l:'App Store' }, { v:'50k', l:'Month 1 DLs' }, { v:'4mo', l:'Concept → launch' }],
+  },
+  checkout: {
+    title: 'ThreadCo — Checkout Overhaul',
+    tag: 'E-commerce · UX + Conversion · 2022',
+    problem: 'Cart abandonment at 78%. Six-step checkout. $2M/year bleeding out. Competitors were doing 2-step.',
+    approach: 'Collapsed to 2 steps, defaulted to guest checkout, inline address validation. Four-week A/B test before full rollout. Shipped in 6 weeks.',
+    stats: [{ v:'+22%', l:'Conversion' }, { v:'−18%', l:'Abandonment' }, { v:'6wk', l:'Concept → ship' }],
+  },
+  spectrum: {
+    title: 'Spectrum — Design System',
+    tag: 'Systems · Solo · Apex Inc · 2022–23',
+    problem: '12 product teams, zero shared components. Designers reinventing buttons. Engineers shipping 6 different modal patterns.',
+    approach: 'Built token system first, then components. Ran weekly office hours to drive adoption. Audited every product surface before writing a single component.',
+    stats: [{ v:'240+', l:'Components' }, { v:'12', l:'Teams' }, { v:'6mo', l:'Full adoption' }],
+  },
+};
+
+function openCase(id) {
+  const data = caseData[id];
+  const html = `
+    <div style="font-size:11px;letter-spacing:2px;color:#d4621e;text-transform:uppercase;margin-bottom:4px;">${data.tag}</div>
+    <div style="font-size:22px;font-weight:600;color:#1a1714;margin-bottom:18px;">${data.title}</div>
+    <div style="font-size:11px;letter-spacing:3px;color:#9a9088;text-transform:uppercase;margin-bottom:6px;">The Problem</div>
+    <div style="font-size:13.5px;color:#3a3028;line-height:1.7;margin-bottom:18px;">${data.problem}</div>
+    <div style="font-size:11px;letter-spacing:3px;color:#9a9088;text-transform:uppercase;margin-bottom:6px;">Approach</div>
+    <div style="font-size:13.5px;color:#3a3028;line-height:1.7;margin-bottom:20px;">${data.approach}</div>
+    <div style="font-size:11px;letter-spacing:3px;color:#9a9088;text-transform:uppercase;margin-bottom:10px;">Results</div>
+    <div style="display:flex;gap:24px;">
+      ${data.stats.map(s => `<div><div style="font-size:28px;font-weight:600;color:#d4621e;line-height:1;">${s.v}</div><div style="font-size:10px;color:#9a9088;letter-spacing:1px;text-transform:uppercase;margin-top:2px;">${s.l}</div></div>`).join('')}
+    </div>
+  `;
+  document.getElementById('cases-detail-content').innerHTML = html;
+  document.getElementById('cases-home').style.display = 'none';
+  document.getElementById('cases-detail').style.display = 'block';
+}
+function closeCaseDetail() {
+  document.getElementById('cases-home').style.display = 'block';
+  document.getElementById('cases-detail').style.display = 'none';
+}
+
+/* bounce keyframe injected dynamically */
+const style = document.createElement('style');
+style.textContent = `@keyframes bounce { 0%,60%,100%{transform:translateY(0);opacity:0.4} 30%{transform:translateY(-4px);opacity:1} }`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>

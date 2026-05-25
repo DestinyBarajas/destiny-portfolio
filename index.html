@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ALEX CHEN — BROADCAST</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Bebas+Neue&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amber: #ffb347;
+    --red: #ff3b30;
+    --white: #f0ead6;
+    --dark: #0a0a0a;
+    --mid: #1a1a1a;
+    --green: #39ff14;
+    --blue: #4fc3f7;
+    --magenta: #ff00ff;
+  }
+
+  body {
+    background: #000;
+    color: var(--white);
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ── CRT WRAPPER ── */
+  #tv {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+  }
+
+  /* scanlines */
+  #tv::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0,0,0,0.18) 3px,
+      rgba(0,0,0,0.18) 4px
+    );
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* vignette */
+  #vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.75) 100%);
+    pointer-events: none;
+    z-index: 99;
+  }
+
+  /* film grain */
+  #grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 98;
+    animation: grain 0.15s steps(1) infinite;
+  }
+
+  @keyframes grain {
+    0%,100% { background-position: 0 0; }
+    10% { background-position: -5% -10%; }
+    20% { background-position: -15% 5%; }
+    30% { background-position: 7% -25%; }
+    40% { background-position: -5% 25%; }
+    50% { background-position: -15% 10%; }
+    60% { background-position: 15% 0; }
+    70% { background-position: 0 15%; }
+    80% { background-position: 3% 35%; }
+    90% { background-position: -10% 10%; }
+  }
+
+  /* ── STATIC OVERLAY ── */
+  #static {
+    position: absolute;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.05s;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    mix-blend-mode: screen;
+  }
+  #static.on { opacity: 0.9; }
+
+  /* ── CHANNEL SCREEN ── */
+  .channel {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    padding: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .channel.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  /* ── HEADER BAR ── */
+  .broadcast-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: rgba(0,0,0,0.6);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+
+  .network-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 6px;
+    color: var(--white);
+  }
+  .network-logo span { color: var(--amber); }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--red);
+  }
+  .live-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
+
+  .timestamp {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+  }
+
+  /* ── MAIN CONTENT AREA ── */
+  .content-area {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* ── CHANNEL 1: INTRO / IDENT ── */
+  #ch1 .hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 40%, #1a0a00 0%, #000 70%);
+  }
+
+  .color-bars {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    display: flex;
+  }
+  .color-bars div {
+    flex: 1;
+  }
+
+  .big-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    letter-spacing: 12px;
+    color: var(--white);
+    line-height: 0.9;
+    text-align: center;
+    text-shadow: 0 0 80px rgba(255,179,71,0.3);
+  }
+  .big-name .highlight { color: var(--amber); }
+
+  .tagline {
+    margin-top: 20px;
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+    letter-spacing: 8px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+  }
+
+  .channel-hint {
+    margin-top: 60px;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    letter-spacing: 4px;
+    color: var(--amber);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  /* ── CHANNEL GUIDE (ch2) ── */
+  #ch2 .content-area {
+    background: #0d0d1a;
+    padding: 32px 40px;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .guide-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 6px;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    flex: 1;
+  }
+
+  .guide-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--amber);
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .guide-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,179,71,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .guide-card:hover { border-left-color: var(--white); transform: translateX(4px); }
+  .guide-card:hover::before { opacity: 1; }
+
+  .card-ch {
+    font-family: 'VT323', monospace;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 2px 8px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    border: 1px solid rgba(255,179,71,0.4);
+    color: var(--amber);
+  }
+
+  /* ── CASE STUDY CHANNELS (3-6) ── */
+  .case-study {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #050508;
+  }
+
+  .cs-hero {
+    height: 40%;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 28px 40px;
+    overflow: hidden;
+  }
+
+  .cs-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+  }
+
+  .lower-third {
+    position: relative;
+    z-index: 2;
+  }
+
+  .lower-third-label {
+    font-family: 'VT323', monospace;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+
+  .lower-third-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    letter-spacing: 4px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .lower-third-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+  }
+
+  .cs-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+    overflow: hidden;
+  }
+
+  .cs-block {
+    background: #050508;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cs-block-label {
+    font-family: 'VT323', monospace;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--amber);
+    text-transform: uppercase;
+  }
+
+  .cs-block-content {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  .stat {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--white);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── TICKER ── */
+  #ticker {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 36px;
+    background: var(--amber);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    z-index: 50;
+  }
+
+  .ticker-label {
+    flex-shrink: 0;
+    background: #000;
+    color: var(--amber);
+    padding: 0 16px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    z-index: 1;
+    border-right: 2px solid var(--amber);
+  }
+
+  .ticker-track {
+    display: flex;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-track span {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: #000;
+    letter-spacing: 2px;
+    padding: 0 40px;
+  }
+
+  .ticker-track .sep {
+    color: rgba(0,0,0,0.4);
+    padding: 0;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── REMOTE / CHANNEL SWITCHER ── */
+  #remote {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 10px;
+    backdrop-filter: blur(10px);
+  }
+
+  .remote-label {
+    font-family: 'VT323', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .ch-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: rgba(255,255,255,0.5);
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ch-btn:hover, .ch-btn.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #000;
+  }
+
+  /* ── CHANNEL NUMBER DISPLAY ── */
+  #ch-display {
+    position: fixed;
+    top: 70px;
+    right: 24px;
+    font-family: 'VT323', monospace;
+    font-size: 64px;
+    color: var(--white);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 300;
+    text-shadow: 0 0 20px rgba(255,255,255,0.5);
+    pointer-events: none;
+  }
+  #ch-display.show { opacity: 1; }
+
+  /* bg colors per channel */
+  #ch3 .cs-bg { background: linear-gradient(135deg, #ff6b35, #f7931e); }
+  #ch4 .cs-bg { background: linear-gradient(135deg, #4fc3f7, #0077b6); }
+  #ch5 .cs-bg { background: linear-gradient(135deg, #a8e063, #56ab2f); }
+  #ch6 .cs-bg { background: linear-gradient(135deg, #c471ed, #f64f59); }
+
+  /* accent colors per channel */
+  #ch3 .lower-third-label,
+  #ch3 .cs-block-label,
+  #ch3 .card-ch { color: #ff6b35; }
+  #ch4 .lower-third-label,
+  #ch4 .cs-block-label { color: var(--blue); }
+  #ch5 .lower-third-label,
+  #ch5 .cs-block-label { color: #a8e063; }
+  #ch6 .lower-third-label,
+  #ch6 .cs-block-label { color: #c471ed; }
+
+  /* about channel */
+  #ch7 .content-area {
+    background: #05050a;
+    padding: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .about-eyebrow {
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    letter-spacing: 6px;
+    color: var(--amber);
+  }
+
+  .about-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    letter-spacing: 8px;
+    color: var(--white);
+    line-height: 0.9;
+  }
+
+  .about-role {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .about-bio {
+    max-width: 520px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+    border-left: 2px solid var(--amber);
+    padding-left: 20px;
+    text-align: left;
+  }
+
+  .skills-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .skill-tag {
+    padding: 4px 14px;
+    border: 1px solid rgba(255,179,71,0.3);
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--amber);
+  }
+</style>
+</head>
+<body>
+
+<div id="tv">
+
+  <!-- GRAIN -->
+  <canvas id="grain"></canvas>
+
+  <!-- VIGNETTE -->
+  <div id="vignette"></div>
+
+  <!-- STATIC -->
+  <div id="static"></div>
+
+  <!-- CHANNEL DISPLAY -->
+  <div id="ch-display">01</div>
+
+  <!-- ═══════════ CHANNEL 1 — IDENT ═══════════ -->
+  <div class="channel active" id="ch1">
+    <div class="broadcast-bar">
+      <div class="network-logo">DESIGN<span>WORKS</span></div>
+      <div class="live-badge"><div class="live-dot"></div> LIVE</div>
+      <div class="timestamp" id="clock">00:00:00</div>
+    </div>
+    <div class="content-area">
+      <div class="hero">
+        <div class="color-bars">
+          <div style="background:#fff"></div>
+          <div style="background:#ff0"></div>
+          <div style="background:#0ff"></div>
+          <div style="background:#0f0"></div>
+          <div style="background:#f0f"></div>
+          <div style="background:#f00"></div>
+          <div style="background:#00f"></div>
+        </div>
+        <div class="big-name">ALEX<br/><span class="highlight">CHEN</span></div>
+        <div class="tagline">Product Designer &nbsp;·&nbsp; 2024</div>
+        <div class="channel-hint">▶ PRESS CH+ TO BROWSE WORK</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ CHANNEL 2 — GUIDE ═══════════ -->
+  <div class="channel" id="ch2">
+    <div class="broadcast-bar">
+      <div class="network-logo">DESIGN<span>WORKS</span></div>
+      <div class="live-badge"><div class="live-dot"></div> CH 02</div>
+      <div class="timestamp" id="clock2">00:00:00</div>
+    </div>
+    <div class="content-area" style="background:#0d0d1a; padding:32px 40px; flex-direction:column; gap:16px;">
+      <div class="guide-title">▶ &nbsp; PROGRAM GUIDE — SELECT A SHOW</div>
+      <div class="guide-grid">
+        <div class="guide-card" onclick="switchChannel(3)">
+          <div class="card-ch">CH 03</div>
+          <div class="card-title">Fintech Redesign</div>
+          <div class="card-desc">Redesigned a mobile banking app for 2M users, reducing support tickets by 40%.</div>
+          <div class="card-tag">UX · RESEARCH · MOBILE</div>
+        </div>
+        <div class="guide-card" onclick="switchChannel(4)">
+          <div class="card-ch">CH 04</div>
+          <div class="card-title">Design System</div>
+          <div class="card-desc">Built a cross-platform component library adopted by 12 product teams in 6 months.</div>
+          <div class="card-tag">SYSTEMS · TOKENS · FIGMA</div>
+        </div>
+        <div class="guide-card" onclick="switchChannel(5)">
+          <div class="card-ch">CH 05</div>
+          <div class="card-title">Health Tracker</div>
+          <div class="card-desc">Zero-to-one consumer health app. From research to App Store launch in 4 months.</div>
+          <div class="card-tag">0→1 · iOS · CONSUMER</div>
+        </div>
+        <div class="guide-card" onclick="switchChannel(6)">
+          <div class="card-ch">CH 06</div>
+          <div class="card-title">E-Commerce</div>
+          <div class="card-desc">Checkout flow overhaul. Conversion rate +22%, cart abandonment −18%.</div>
+          <div class="card-tag">CONVERSION · A/B · WEB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ CHANNEL 3 — CASE STUDY ═══════════ -->
+  <div class="channel" id="ch3">
+    <div class="broadcast-bar">
+      <div class="network-logo">DESIGN<span>WORKS</span></div>
+      <div class="live-badge"><div class="live-dot"></div> CH 03</div>
+      <div class="timestamp">CASE STUDY</div>
+    </div>
+    <div class="content-area">
+      <div class="case-study">
+        <div class="cs-hero">
+          <div class="cs-bg"></div>
+          <div class="lower-third">
+            <div class="lower-third-label">▶ &nbsp; CH 03 — FINTECH</div>
+            <div class="lower-third-title">Mobile Banking<br/>Redesign</div>
+            <div class="lower-third-sub">NOVA BANK &nbsp;·&nbsp; 2023 &nbsp;·&nbsp; UX LEAD</div>
+          </div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-block">
+            <div class="cs-block-label">The Problem</div>
+            <div class="cs-block-content">Users aged 25–40 were churning after first login. Onboarding completion was 34%. The old UI was a port of the desktop product — no mobile thinking.</div>
+          </div>
+          <div class="cs-block" style="align-items:center; justify-content:center; gap:4px;">
+            <div class="stat">40%</div>
+            <div class="stat-label">SUPPORT TICKETS REDUCED</div>
+            <div style="margin-top:16px;" class="stat">+62%</div>
+            <div class="stat-label">ONBOARDING COMPLETION</div>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label">My Role</div>
+            <div class="cs-block-content">Led end-to-end UX — 18 user interviews, journey mapping, 3 rounds of prototype testing, final handoff to iOS + Android teams.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ CHANNEL 4 ═══════════ -->
+  <div class="channel" id="ch4">
+    <div class="broadcast-bar">
+      <div class="network-logo">DESIGN<span>WORKS</span></div>
+      <div class="live-badge"><div class="live-dot"></div> CH 04</div>
+      <div class="timestamp">CASE STUDY</div>
+    </div>
+    <div class="content-area">
+      <div class="case-study">
+        <div class="cs-hero">
+          <div class="cs-bg"></div>
+          <div class="lower-third">
+            <div class="lower-third-label" style="color:var(--blue)">▶ &nbsp; CH 04 — SYSTEMS</div>
+            <div class="lower-third-title">Spectrum<br/>Design System</div>
+            <div class="lower-third-sub">APEX INC &nbsp;·&nbsp; 2022–23 &nbsp;·&nbsp; SOLE DESIGNER</div>
+          </div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-block">
+            <div class="cs-block-label" style="color:var(--blue)">The Problem</div>
+            <div class="cs-block-content">12 product teams, zero shared components. Designers were reinventing buttons. Engineers were shipping 6 different modal patterns. Pure chaos.</div>
+          </div>
+          <div class="cs-block" style="align-items:center; justify-content:center; gap:4px;">
+            <div class="stat">240+</div>
+            <div class="stat-label">COMPONENTS SHIPPED</div>
+            <div style="margin-top:16px;" class="stat">6mo</div>
+            <div class="stat-label">TO FULL ADOPTION</div>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label" style="color:var(--blue)">Approach</div>
+            <div class="cs-block-content">Audited every product surface. Built a token system first, then components. Ran weekly office hours to drive adoption across teams.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ CHANNEL 5 ═══════════ -->
+  <div class="channel" id="ch5">
+    <div class="broadcast-bar">
+      <div class="network-logo">DESIGN<span>WORKS</span></div>
+      <div class="live-badge"><div class="live-dot"></div> CH 05</div>
+      <div class="timestamp">CASE STUDY</div>
+    </div>
+    <div class="content-area">
+      <div class="case-study">
+        <div class="cs-hero">
+          <div class="cs-bg"></div>
+          <div class="lower-third">
+            <div class="lower-third-label" style="color:#a8e063">▶ &nbsp; CH 05 — CONSUMER</div>
+            <div class="lower-third-title">Vitals<br/>Health App</div>
+            <div class="lower-third-sub">STARTUP &nbsp;·&nbsp; 2023 &nbsp;·&nbsp; 0→1 DESIGNER</div>
+          </div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-block">
+            <div class="cs-block-label" style="color:#a8e063">The Brief</div>
+            <div class="cs-block-content">Build a habit-tracking health app from scratch. No brand, no research, no prior product. Four months to App Store launch.</div>
+          </div>
+          <div class="cs-block" style="align-items:center; justify-content:center; gap:4px;">
+            <div class="stat">4.8★</div>
+            <div class="stat-label">APP STORE RATING</div>
+            <div style="margin-top:16px;" class="stat">50k</div>
+            <div class="stat-label">DOWNLOADS — MONTH ONE</div>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label" style="color:#a8e063">Key Decision</div>
+            <div class="cs-block-content">Scrapped the dashboard after round-2 testing. Users wanted one-tap logging, not charts. Simplified to a daily card that takes 8 seconds.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ CHANNEL 6 ═══════════ -->
+  <div class="channel" id="ch6">
+    <div class="broadcast-bar">
+      <div class="network-logo">DESIGN<span>WORKS</span></div>
+      <div class="live-badge"><div class="live-dot"></div> CH 06</div>
+      <div class="timestamp">CASE STUDY</div>
+    </div>
+    <div class="content-area">
+      <div class="case-study">
+        <div class="cs-hero">
+          <div class="cs-bg"></div>
+          <div class="lower-third">
+            <div class="lower-third-label" style="color:#c471ed">▶ &nbsp; CH 06 — E-COMMERCE</div>
+            <div class="lower-third-title">Checkout<br/>Overhaul</div>
+            <div class="lower-third-sub">THREADCO &nbsp;·&nbsp; 2022 &nbsp;·&nbsp; UX + CONVERSION</div>
+          </div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-block">
+            <div class="cs-block-label" style="color:#c471ed">The Problem</div>
+            <div class="cs-block-content">Cart abandonment at 78%. Exit surveys pointed at a 6-step checkout. Competitors were doing 2-step. Revenue was bleeding $2M/year.</div>
+          </div>
+          <div class="cs-block" style="align-items:center; justify-content:center; gap:4px;">
+            <div class="stat">+22%</div>
+            <div class="stat-label">CONVERSION RATE</div>
+            <div style="margin-top:16px;" class="stat">−18%</div>
+            <div class="stat-label">CART ABANDONMENT</div>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label" style="color:#c471ed">Solution</div>
+            <div class="cs-block-content">Collapsed 6 steps into 2. Inline address validation. Guest checkout default. Ran 4-week A/B test before full rollout. Shipped in 6 weeks.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ CHANNEL 7 — ABOUT ═══════════ -->
+  <div class="channel" id="ch7">
+    <div class="broadcast-bar">
+      <div class="network-logo">DESIGN<span>WORKS</span></div>
+      <div class="live-badge"><div class="live-dot"></div> CH 07</div>
+      <div class="timestamp">ABOUT</div>
+    </div>
+    <div class="content-area" style="background:#05050a; padding:40px; align-items:center; justify-content:center; flex-direction:column; gap:20px; text-align:center;">
+      <div class="about-eyebrow">NOW BROADCASTING</div>
+      <div class="about-name">ALEX<br/>CHEN</div>
+      <div class="about-role">PRODUCT DESIGNER &nbsp;·&nbsp; SAN FRANCISCO, CA</div>
+      <div class="about-bio">
+        I design products that feel obvious in hindsight. Six years across fintech, health, and consumer apps. I care most about the boring hard parts — onboarding, empty states, error flows, and the stuff that makes a product trustworthy.
+      </div>
+      <div class="skills-row">
+        <div class="skill-tag">UX RESEARCH</div>
+        <div class="skill-tag">FIGMA</div>
+        <div class="skill-tag">PROTOTYPING</div>
+        <div class="skill-tag">DESIGN SYSTEMS</div>
+        <div class="skill-tag">0→1</div>
+        <div class="skill-tag">A/B TESTING</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TICKER ═══════════ -->
+  <div id="ticker">
+    <div class="ticker-label">BREAKING</div>
+    <div class="ticker-track">
+      <span>AVAILABLE FOR FULL-TIME ROLES</span><span class="sep">///</span>
+      <span>UX LEAD @ NOVA BANK 2023</span><span class="sep">///</span>
+      <span>DESIGN SYSTEM BUILT FROM SCRATCH FOR 12 TEAMS</span><span class="sep">///</span>
+      <span>50K DOWNLOADS IN FIRST MONTH</span><span class="sep">///</span>
+      <span>+22% CONVERSION RATE — THREADCO CHECKOUT</span><span class="sep">///</span>
+      <span>BASED IN SAN FRANCISCO &nbsp;·&nbsp; OPEN TO REMOTE</span><span class="sep">///</span>
+      <span>alex@designworks.io</span><span class="sep">///</span>
+      <!-- duplicate for seamless loop -->
+      <span>AVAILABLE FOR FULL-TIME ROLES</span><span class="sep">///</span>
+      <span>UX LEAD @ NOVA BANK 2023</span><span class="sep">///</span>
+      <span>DESIGN SYSTEM BUILT FROM SCRATCH FOR 12 TEAMS</span><span class="sep">///</span>
+      <span>50K DOWNLOADS IN FIRST MONTH</span><span class="sep">///</span>
+      <span>+22% CONVERSION RATE — THREADCO CHECKOUT</span><span class="sep">///</span>
+      <span>BASED IN SAN FRANCISCO &nbsp;·&nbsp; OPEN TO REMOTE</span><span class="sep">///</span>
+      <span>alex@designworks.io</span><span class="sep">///</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ REMOTE ═══════════ -->
+  <div id="remote">
+    <div class="remote-label">CH</div>
+    <button class="ch-btn active" onclick="switchChannel(1)" id="btn1">01</button>
+    <button class="ch-btn" onclick="switchChannel(2)" id="btn2">02</button>
+    <button class="ch-btn" onclick="switchChannel(3)" id="btn3">03</button>
+    <button class="ch-btn" onclick="switchChannel(4)" id="btn4">04</button>
+    <button class="ch-btn" onclick="switchChannel(5)" id="btn5">05</button>
+    <button class="ch-btn" onclick="switchChannel(6)" id="btn6">06</button>
+    <button class="ch-btn" onclick="switchChannel(7)" id="btn7">07</button>
+  </div>
+
+</div><!-- end #tv -->
+
+<script>
+  // ── CLOCK ──
+  function updateClock() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2,'0');
+    const m = String(now.getMinutes()).padStart(2,'0');
+    const s = String(now.getSeconds()).padStart(2,'0');
+    const t = `${h}:${m}:${s}`;
+    const c1 = document.getElementById('clock');
+    const c2 = document.getElementById('clock2');
+    if (c1) c1.textContent = t;
+    if (c2) c2.textContent = t;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // ── CHANNEL SWITCHER ──
+  let current = 1;
+  let chTimer;
+
+  function switchChannel(n) {
+    if (n === current) return;
+
+    const staticEl = document.getElementById('static');
+    const chDisplay = document.getElementById('ch-display');
+
+    // static flash
+    staticEl.classList.add('on');
+
+    setTimeout(() => {
+      document.querySelector('.channel.active').classList.remove('active');
+      document.getElementById('ch' + n).classList.add('active');
+      staticEl.classList.remove('on');
+      current = n;
+
+      // update remote buttons
+      document.querySelectorAll('.ch-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn' + n).classList.add('active');
+    }, 120);
+
+    // channel number display
+    chDisplay.textContent = String(n).padStart(2,'0');
+    chDisplay.classList.add('show');
+    clearTimeout(chTimer);
+    chTimer = setTimeout(() => chDisplay.classList.remove('show'), 1400);
+  }
+
+  // ── KEYBOARD NAVIGATION ──
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+      switchChannel(current < 7 ? current + 1 : 1);
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+      switchChannel(current > 1 ? current - 1 : 7);
+    }
+    const num = parseInt(e.key);
+    if (num >= 1 && num <= 7) switchChannel(num);
+  });
+</script>
+</body>
+</html>
